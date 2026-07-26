@@ -10,10 +10,10 @@ public class ContactManagementSystem {
         System.out.print("Enter name: ");;
         String name = sc.nextLine();
 
-        System.out.println("Enter phone: ");
+        System.out.print("Enter phone: ");
         String phone = sc.nextLine();
 
-        System.out.println("Enter email: ");;
+        System.out.print("Enter email: ");;
         String email = sc.nextLine();
 
         contacts.add(new Contact(name, phone, email));
@@ -47,19 +47,19 @@ public class ContactManagementSystem {
     }
 
     public static void updateContact(){
-        System.out.println("Enter Name to Update: ");
+        System.out.print("Enter Name to Update: ");
         String name = sc.nextLine();
 
         for (Contact contact: contacts){
             if (contact.getName().equalsIgnoreCase(name)){
 
-                System.out.println("New Phone: ");
+                System.out.print("New Phone: ");
                 contact.setPhoneNumber(sc.nextLine());
 
-                System.out.println("New email: ");
+                System.out.print("New email: ");
                 contact.setEmail(sc.nextLine());
 
-                System.out.println("Contact Updated!");
+                System.out.print("Contact Updated!");
                 return;
             }
         }
@@ -67,7 +67,7 @@ public class ContactManagementSystem {
     }
 
     public static void deleteContacts(){
-        System.out.println("Enter Name to Delete: ");
+        System.out.print("Enter Name to Delete: ");
         String name = sc.nextLine();
 
         for (int i = 0; i < contacts.size(); i++) {
@@ -92,7 +92,7 @@ public class ContactManagementSystem {
             System.out.println("5. Delete Contact");
             System.out.println("6. Exit");
 
-            System.out.println("Enter choice: ");
+            System.out.print("Enter choice: ");
             choice = Integer.parseInt(sc.nextLine());
 
             switch (choice){
@@ -101,8 +101,11 @@ public class ContactManagementSystem {
                 case 3 -> searchContact();
                 case 4-> updateContact();
                 case 5 -> deleteContacts();
+                case 6 -> System.out.println("Goodbye!");
+                default -> System.out.println("Invalid Choice!");
             }
         }
+        while (choice != 6);
     }
 
 }
