@@ -7,7 +7,7 @@ public class JdbcUtil {
     public static Connection getConnection() {
         String url = "jdbc:postgresql://localhost:5432/Contact-Management";
         String username = "postgres";
-        String password = "2917";
+        String password = "";
 
         //connection
         try {
